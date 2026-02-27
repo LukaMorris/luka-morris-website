@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luka Morris — Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --stone: #c8bfaf; --stone-light: #e8e0d4; --stone-dark: #7a6e62;
+      --earth: #3d3229; --earth-mid: #5c4f42; --cream: #f5f0e8;
+      --moss: #6b7c5a; --rust: #9c5a3a; --white: #faf8f4;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--earth); font-family: var(--sans); font-weight: 300; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; background: rgba(245,240,232,0.93); backdrop-filter: blur(8px); border-bottom: 1px solid var(--stone-light); }
+    .nav-logo { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; letter-spacing: 0.05em; color: var(--earth); text-decoration: none; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--earth-mid); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--rust); }
+
+    /* ── HERO ── */
+    #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 5rem; }
+    .hero-text { display: flex; flex-direction: column; justify-content: center; padding: 6rem 4rem 6rem 5rem; }
+    .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--moss); margin-bottom: 1.5rem; }
+    .hero-title { font-family: var(--serif); font-size: clamp(3rem, 4.5vw, 4.5rem); font-weight: 300; line-height: 1.1; color: var(--earth); margin-bottom: 2rem; }
+    .hero-title em { font-style: italic; color: var(--rust); }
+    .hero-sub { font-size: 0.95rem; line-height: 1.8; color: var(--earth-mid); max-width: 40ch; margin-bottom: 3rem; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--earth); text-decoration: none; border-bottom: 1px solid var(--stone); padding-bottom: 0.25rem; transition: color 0.2s, border-color 0.2s; }
+    .hero-cta:hover { color: var(--rust); border-color: var(--rust); }
+    .hero-image { overflow: hidden; }
+    /*
+    ═══════════════════════════════════════════════════
+    IMAGE GUIDE — to swap any photo:
+    1. Rename your new file to match the filename below
+    2. Drop it into the /img/ folder, replacing the old one
+    3. Keep the same filename — the site updates automatically
+    ═══════════════════════════════════════════════════
+    */
+    .hero-image img { width: 100%; height: 100%; object-fit: cover; min-height: 100vh; display: block; }
+    .img-fallback { width: 100%; height: 100%; min-height: 100vh; background: linear-gradient(160deg, var(--stone-dark), var(--earth)); }
+
+    /* ── SHARED ── */
+    section { padding: 7rem 5rem; }
+    .section-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--moss); margin-bottom: 1rem; }
+    .section-title { font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 300; line-height: 1.2; color: var(--earth); margin-bottom: 2.5rem; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem; align-items: center; }
+    .about-image-wrap { position: relative; }
+    .about-img-box { width: 100%; aspect-ratio: 3/4; overflow: hidden; background: var(--stone-dark); }
+    .about-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .about-accent { position: absolute; bottom: -1.5rem; right: -1.5rem; width: 60%; height: 60%; border: 1px solid var(--stone); z-index: -1; }
+    .about-body p { font-size: 0.95rem; line-height: 1.9; color: var(--earth-mid); margin-bottom: 1.4rem; }
+    .about-body p strong { font-weight: 500; color: var(--earth); }
+    .about-stats { display: flex; gap: 3rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--stone-light); }
+    .stat-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: var(--rust); line-height: 1; }
+    .stat-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone-dark); margin-top: 0.4rem; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--earth); color: var(--cream); }
+    #services .section-label { color: var(--stone); }
+    #services .section-title { color: var(--cream); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 4rem; border-top: 1px solid var(--earth-mid); }
+    .service-item { padding: 2.5rem 2rem 2.5rem 0; border-bottom: 1px solid var(--earth-mid); border-right: 1px solid var(--earth-mid); }
+    .service-item:nth-child(3n) { border-right: none; }
+    .service-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: var(--stone-dark); opacity: 0.4; line-height: 1; margin-bottom: 1.2rem; }
+    .service-name { font-family: var(--serif); font-size: 1.2rem; color: var(--cream); margin-bottom: 0.75rem; }
+    .service-desc { font-size: 0.83rem; line-height: 1.8; color: var(--stone); }
+
+    /* ── PORTFOLIO ── */
+    #portfolio { background: var(--cream); }
+    .portfolio-header { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 3.5rem; align-items: end; }
+    .portfolio-header p { font-size: 0.9rem; line-height: 1.8; color: var(--earth-mid); }
+    .projects { display: flex; flex-direction: column; gap: 5rem; }
+    .project-card { display: grid; }
+    .project-card:nth-child(odd) { grid-template-columns: 1.4fr 1fr; }
+    .project-card:nth-child(even) { grid-template-columns: 1fr 1.4fr; }
+    .project-card:nth-child(even) .project-img-wrap { order: 2; }
+    .project-card:nth-child(even) .project-info { order: 1; }
+    .project-img-wrap { overflow: hidden; background: var(--stone-dark); }
+    .project-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; min-height: 420px; }
+    .project-img-wrap:hover img { transform: scale(1.03); }
+    .project-info { background: var(--white); padding: 4rem 3.5rem; display: flex; flex-direction: column; justify-content: center; }
+    .project-num { font-family: var(--serif); font-size: 4rem; font-weight: 300; color: var(--stone-light); line-height: 1; margin-bottom: 1.5rem; }
+    .project-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; color: var(--earth); margin-bottom: 0.5rem; }
+    .project-meta { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--moss); margin-bottom: 1.5rem; }
+    .project-desc { font-size: 0.88rem; line-height: 1.85; color: var(--earth-mid); }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .tag { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone-dark); border: 1px solid var(--stone); padding: 0.3rem 0.7rem; }
+
+    /* ── NEGREIRA ── */
+    #negreira { background: var(--stone-light); }
+    .negreira-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start; }
+    .negreira-images { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .negreira-img-wrap { overflow: hidden; background: var(--stone-dark); }
+    .negreira-img-wrap:first-child { grid-column: span 2; }
+    .negreira-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; aspect-ratio: 16/10; }
+    .negreira-img-wrap:first-child img { aspect-ratio: 16/9; }
+    .negreira-img-wrap:hover img { transform: scale(1.03); }
+    .negreira-body p { font-size: 0.9rem; line-height: 1.9; color: var(--earth-mid); margin-bottom: 1.2rem; }
+    .negreira-status { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--moss); margin-bottom: 2rem; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--moss); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+    .negreira-timeline { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--stone); }
+    .timeline-item { display: flex; gap: 1.5rem; margin-bottom: 1rem; align-items: baseline; }
+    .timeline-date { font-family: var(--serif); font-size: 0.85rem; font-style: italic; color: var(--rust); min-width: 5rem; }
+    .timeline-text { font-size: 0.83rem; color: var(--earth-mid); line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--earth); color: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; }
+    #contact .section-label { color: var(--stone); }
+    #contact .section-title { color: var(--cream); }
+    .contact-intro { font-size: 0.92rem; line-height: 1.8; color: var(--stone); margin-bottom: 2.5rem; }
+    .contact-detail { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1.75rem; }
+    .contact-detail-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone-dark); }
+    .contact-detail-value { font-family: var(--serif); font-size: 1.05rem; color: var(--cream); }
+    .contact-detail-value a { color: var(--cream); text-decoration: none; transition: color 0.2s; }
+    .contact-detail-value a:hover { color: var(--stone); }
+    form { display: flex; flex-direction: column; gap: 1.5rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone-dark); }
+    .form-group input, .form-group textarea, .form-group select { background: transparent; border: none; border-bottom: 1px solid var(--earth-mid); padding: 0.75rem 0; color: var(--cream); font-family: var(--sans); font-size: 0.88rem; font-weight: 300; outline: none; transition: border-color 0.2s; width: 100%; }
+    .form-group input:focus, .form-group textarea:focus { border-bottom-color: var(--stone); }
+    .form-group select option { background: var(--earth); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--earth-mid); }
+    .btn-submit { align-self: flex-start; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); background: none; border: 1px solid var(--earth-mid); padding: 0.85rem 2rem; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+    .btn-submit:hover { background: var(--earth-mid); border-color: var(--stone); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--earth); border-top: 1px solid var(--earth-mid); padding: 1.75rem 5rem; display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-size: 0.68rem; color: var(--stone-dark); letter-spacing: 0.08em; }
+    .footer-loc { font-family: var(--serif); font-style: italic; font-size: 0.85rem; color: var(--stone-dark); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .nav-links { gap: 1.25rem; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-image { display: none; }
+      .hero-text { padding: 8rem 2rem 4rem; }
+      section { padding: 4rem 1.5rem; }
+      #about { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-item { border-right: none; padding-right: 0; }
+      .portfolio-header { grid-template-columns: 1fr; gap: 1rem; }
+      .project-card { grid-template-columns: 1fr !important; }
+      .project-card .project-img-wrap,
+      .project-card .project-info { order: unset !important; }
+      .project-info { padding: 2rem 1.5rem; }
+      .negreira-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      #contact { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; gap: 0.4rem; text-align: center; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#hero" class="nav-logo">Luka Morris</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#negreira">Casa Negreira</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text fade-up">
+      <p class="hero-eyebrow">ARB Registered Architect &middot; London &rarr; Galicia</p>
+      <h1 class="hero-title">
+        Architecture<br>rooted in<br><em>place &amp; craft</em>
+      </h1>
+      <p class="hero-sub">
+        UK-trained architect with experience across private residential and commercial projects. Relocating to Negreira, Galicia in 2027 — offering independent consultancy and project management for international clients building in rural Spain.
+      </p>
+      <a href="#portfolio" class="hero-cta">View work &rarr;</a>
+    </div>
+    <div class="hero-image">
+      <!-- SWAP: replace img/hero.jpg with any image, keep the filename -->
+      <img src="img/hero.jpg" alt="22 Hill Street, Mayfair — Emrys Architects"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+      <div class="img-fallback" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-image-wrap fade-up">
+      <div class="about-img-box">
+        <!-- SWAP: replace img/about.jpg — ideally a portrait or site photo of you -->
+        <img src="img/about.jpg" alt="Luka Morris, Architect"
+             onerror="this.style.display='none'" />
+      </div>
+      <div class="about-accent"></div>
+    </div>
+    <div class="about-body fade-up">
+      <p class="section-label">About</p>
+      <h2 class="section-title">West Yorkshire roots.<br>London-trained.<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;">Galicia-bound.</em></h2>
+      <p>
+        I grew up in Hebden Bridge, West Yorkshire — surrounded by moorland and stone-built terraces that gave me an early instinct for honest materials and the relationship between buildings and landscape. I moved to London in 2017 to study at London Metropolitan University, graduating with a <strong>First Class Honours</strong> in Architecture before completing my MArch and qualifying as an ARB registered architect in early 2026.
+      </p>
+      <p>
+        Over five years of practice I worked at <strong>Robert Barnes Architects</strong> on residential projects in Putney and Barnes — managing full RIBA Stage 0–7 delivery on both — and at <strong>Emrys Architects</strong> on commercial and residential developments including 22 Hill Street, Mayfair. Alongside practice, I worked as a production designer for Daniel Hettmann Production across European fashion shows.
+      </p>
+      <p>
+        In 2027 I am relocating permanently to Negreira, A Coruña, with my wife — a Galician native. We are currently mid-renovation on a rural stone house there, which has become both a personal project and a direct education in Galician construction, regulation, and craft.
+      </p>
+      <div class="about-stats">
+        <div><div class="stat-num">5+</div><div class="stat-label">Years in practice</div></div>
+        <div><div class="stat-num">ARB</div><div class="stat-label">Registered</div></div>
+        <div><div class="stat-num">1st</div><div class="stat-label">Class Honours</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-label">What I offer</p>
+    <h2 class="section-title">Independent consultancy<br>for international clients in Galicia</h2>
+    <div class="services-grid">
+      <div class="service-item fade-up">
+        <div class="service-num">01</div>
+        <div class="service-name">Pre-Purchase Survey</div>
+        <p class="service-desc">An architect's eye before you commit. Structural condition, planning status, renovation feasibility, and realistic cost — delivered in plain English with no conflicts of interest.</p>
+      </div>
+      <div class="service-item fade-up">
+        <div class="service-num">02</div>
+        <div class="service-name">Project Management</div>
+        <p class="service-desc">Full oversight from licencia de obras through to completion. Bilingual liaison with Spanish contractors, aparejadores, and the ayuntamiento — keeping you informed at every stage.</p>
+      </div>
+      <div class="service-item fade-up">
+        <div class="service-num">03</div>
+        <div class="service-name">Design Consultancy</div>
+        <p class="service-desc">Spatial planning, material specification, and interior concept for rural rehabilitation. Focused on preserving vernacular character while delivering comfortable contemporary living.</p>
+      </div>
+      <div class="service-item fade-up">
+        <div class="service-num">04</div>
+        <div class="service-name">Bilingual Liaison</div>
+        <p class="service-desc">Trusted intermediary between British clients and Spanish professionals, studios, and public bodies. Bridging the gap between UK expectations and the realities of building in rural Spain.</p>
+      </div>
+      <div class="service-item fade-up">
+        <div class="service-num">05</div>
+        <div class="service-name">Remote Monitoring</div>
+        <p class="service-desc">Regular site visits, photo documentation, and progress reports for overseas clients. You stay fully informed without needing to be on-site.</p>
+      </div>
+      <div class="service-item fade-up">
+        <div class="service-num">06</div>
+        <div class="service-name">Studio Collaboration</div>
+        <p class="service-desc">Freelance drafting, technical documentation, and bilingual client support for Galician studios working with international clients or requiring additional capacity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="portfolio-header fade-up">
+      <div>
+        <p class="section-label">Selected work</p>
+        <h2 class="section-title">Projects</h2>
+      </div>
+      <p>Five years of practice across private residential and commercial work in London, alongside academic projects in Italy and Greece. Full portfolio available on request.</p>
+    </div>
+
+    <div class="projects">
+
+      <div class="project-card fade-up">
+        <div class="project-img-wrap">
+          <!-- SWAP: replace img/port-1.jpg -->
+          <img src="img/port-1.jpg" alt="22 Hill Street, Mayfair"
+               onerror="this.style.background='var(--stone-dark)';this.style.display='block'" />
+        </div>
+        <div class="project-info">
+          <div class="project-num">01</div>
+          <h3 class="project-title">22 Hill Street, Mayfair</h3>
+          <p class="project-meta">Emrys Architects &middot; London &middot; 2024–Present</p>
+          <p class="project-desc">A Grade II listed Georgian townhouse in Mayfair, reimagined as a high-specification mixed-use development. Working as Part II Assistant at Emrys, I contributed to client liaison, contractor coordination, and technical documentation across multiple phases — from Cat A office fitout to bespoke interior design.</p>
+          <div class="project-tags">
+            <span class="tag">Listed Building</span>
+            <span class="tag">Commercial Office</span>
+            <span class="tag">Conservation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-info">
+          <div class="project-num">02</div>
+          <h3 class="project-title">Interior Detail — WC</h3>
+          <p class="project-meta">Emrys Architects &middot; London &middot; 2024–Present</p>
+          <p class="project-desc">Bespoke WC design within the 22 Hill Street scheme — green fluted joinery, Calacatta marble worktop and splashback, herringbone oak flooring, and arched brass-framed mirror. Material selection and specification coordinated with specialist suppliers and the client's interior design team.</p>
+          <div class="project-tags">
+            <span class="tag">Interior Design</span>
+            <span class="tag">Material Specification</span>
+            <span class="tag">Bespoke Joinery</span>
+          </div>
+        </div>
+        <div class="project-img-wrap">
+          <!-- SWAP: replace img/port-2.jpg -->
+          <img src="img/port-2.jpg" alt="Bespoke WC interior detail"
+               onerror="this.style.background='var(--stone-dark)';this.style.display='block'" />
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-img-wrap">
+          <!-- SWAP: replace img/port-3.jpg -->
+          <img src="img/port-3.jpg" alt="Residential refurbishment"
+               onerror="this.style.background='var(--stone-dark)';this.style.display='block'" />
+        </div>
+        <div class="project-info">
+          <div class="project-num">03</div>
+          <h3 class="project-title">Residential Refurbishments</h3>
+          <p class="project-meta">Robert Barnes Architects &middot; Putney &amp; Barnes &middot; 2021–2023</p>
+          <p class="project-desc">Two full-scale residential renovations delivered across RIBA Stages 0–7. The Putney project involved a complete interior overhaul of a Victorian townhouse with a two-storey glazed rear extension, requiring planning approval in a conservation area. The Barnes project included detailed technical drawings, structural coordination, and contractor management throughout.</p>
+          <div class="project-tags">
+            <span class="tag">Residential</span>
+            <span class="tag">Conservation Area</span>
+            <span class="tag">RIBA 0–7</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <p style="margin-top:3rem;font-size:0.8rem;color:var(--stone-dark);font-style:italic;">
+      Further work available on request &mdash;
+      <a href="mailto:LMArchedFurn@outlook.com" style="color:var(--rust);text-decoration:none;">LMArchedFurn@outlook.com</a>
+    </p>
+  </section>
+
+  <!-- CASA NEGREIRA -->
+  <section id="negreira">
+    <div class="negreira-grid">
+      <div class="negreira-images fade-up">
+        <!-- SWAP: replace img/neg-ext.jpg, neg-int1.jpg, neg-int2.jpg -->
+        <div class="negreira-img-wrap">
+          <img src="img/neg-ext.jpg" alt="Casa Negreira exterior"
+               onerror="this.style.display='none'" />
+        </div>
+        <div class="negreira-img-wrap">
+          <img src="img/neg-int1.jpg" alt="Casa Negreira interior"
+               onerror="this.style.display='none'" />
+        </div>
+        <div class="negreira-img-wrap">
+          <img src="img/neg-int2.jpg" alt="Casa Negreira detail"
+               onerror="this.style.display='none'" />
+        </div>
+      </div>
+      <div class="negreira-body fade-up">
+        <p class="section-label">Renovation journal</p>
+        <h2 class="section-title">Casa Negreira</h2>
+        <div class="negreira-status"><span class="status-dot"></span>In progress &mdash; Negreira, A Coru&ntilde;a</div>
+        <p>A rural stone house on the edge of a small hamlet near Negreira — purchased as a ruin and being brought back to life as our family home. The building is a two-storey granite structure typical of rural Galicia, with later corrugated roof additions and a ground-floor barn space.</p>
+        <p>The approach is conservative: retain the stone walls and existing window proportions, replace the roof structure, and introduce contemporary living within the historic envelope. Terracotta floors, exposed timber beams, and deep-reveal windows throughout.</p>
+        <p>This journal documents the process honestly — decisions made, contractors engaged, bureaucracy navigated, and the realities of renovating in rural Spain as a foreign buyer.</p>
+        <div class="negreira-timeline">
+          <div class="timeline-item">
+            <span class="timeline-date">Late 2025</span>
+            <span class="timeline-text">Property purchased. Initial condition survey complete.</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-date">Early 2026</span>
+            <span class="timeline-text">Design development. Licencia de obras submission.</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-date">Jan 2027</span>
+            <span class="timeline-text">Construction begins. Roof, structure, and services first.</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-date">Dec 2027</span>
+            <span class="timeline-text">Target completion and occupation.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="fade-up">
+      <p class="section-label">Get in touch</p>
+      <h2 class="section-title">Let's talk about<br>your project</h2>
+      <p class="contact-intro">Whether you're considering buying a rural property in Galicia, mid-renovation and need support, or a studio looking to collaborate — I'd be glad to hear from you.</p>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Email</span>
+        <span class="contact-detail-value"><a href="mailto:LMArchedFurn@outlook.com">LMArchedFurn@outlook.com</a></span>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Phone</span>
+        <span class="contact-detail-value"><a href="tel:+447814906078">+44 7814 906 078</a></span>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Based</span>
+        <span class="contact-detail-value">London &rarr; Negreira, Galicia (2027)</span>
+      </div>
+    </div>
+    <form class="fade-up" action="https://formsubmit.co/LMArchedFurn@outlook.com" method="POST">
+      <input type="hidden" name="_subject" value="New enquiry — lukamorris.com" />
+      <input type="hidden" name="_captcha" value="false" />
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+      </div>
+      <div class="form-group">
+        <label for="enquiry">Type of enquiry</label>
+        <select id="enquiry" name="enquiry">
+          <option value="">Select one</option>
+          <option>Pre-purchase survey</option>
+          <option>Project management</option>
+          <option>Design consultancy</option>
+          <option>Studio collaboration</option>
+          <option>General enquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Your project</label>
+        <textarea id="message" name="message" placeholder="Location, stage, what you need..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send enquiry &rarr;</button>
+    </form>
+  </section>
+
+  <footer>
+    <span class="footer-copy">&copy; 2026 Luka Morris. ARB Registered Architect.</span>
+    <span class="footer-loc">London &rarr; Negreira, Galicia</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
